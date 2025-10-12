@@ -57,83 +57,81 @@ class _HomepageState extends State<Homepage> {
           },
           itemBuilder: (BuildContext context, int index) {
             final page = _page[index];
-            return Expanded(
-              child: Column(
-                children: [
-                  Center(child: LogoWidget(color: const Color(0xFFF62316))),
-                  SizedBox(height: 40),
-                  //
-                  // CircleAvatar(
-                  //   radius: 150,
-                  //   backgroundImage: AssetImage(page["image"]!, ),
-                  // ),
-                  ClipOval(
-                    child: Image.asset(
-                      page["image"]!,
-                      width: 346,
-                      height: 342,
-                      fit: BoxFit.cover,
-                    ),
+            return Column(
+              children: [
+                Center(child: LogoWidget(color: const Color(0xFFF62316))),
+                SizedBox(height: 40),
+                //
+                // CircleAvatar(
+                //   radius: 150,
+                //   backgroundImage: AssetImage(page["image"]!, ),
+                // ),
+                ClipOval(
+                  child: Image.asset(
+                    page["image"]!,
+                    width: 346,
+                    height: 342,
+                    fit: BoxFit.cover,
                   ),
+                ),
 
-                  SizedBox(height: 10),
-                  Text(
-                    page["title"]!,
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.w600),
+                SizedBox(height: 10),
+                Text(
+                  page["title"]!,
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w600),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  page["subtitle"]!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFFBCBCBC),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
                   ),
-                  SizedBox(height: 5),
-                  Text(
-                    page["subtitle"]!,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: const Color(0xFFBCBCBC),
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
-                  ),
-                  SizedBox(height: 80),
-                  Consumer<HomeProvider>(
-                    builder: (BuildContext context, value, Widget? child) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(_page.length, (index) {
-                          return Container(
-                            margin: EdgeInsets.all(2),
-                            height: 8,
-                            width: 8,
-                            decoration: BoxDecoration(
-                              border: provider.currentIndex == index
-                                  ? null
-                                  : Border.all(color: Colors.black26),
-                              shape: BoxShape.circle,
-                              color: provider.currentIndex == index
-                                  ? Color(0xFFBCBCBC)
-                                  : Colors.white,
-                            ),
-                          );
-                        }),
-                      );
-                    },
-                  ),
-                  SizedBox(height: 50),
-
-                  CustomButton(
-                    text: provider.currentIndex == _page.length - 1
-                        ? "Get started"
-                        : "next",
-                    onTap: () {
-                      if (provider.currentIndex == _page.length - 1) {
-                        Get.offNamed(AppRoutes.signUp);
-                      } else {
-                        _controller.nextPage(
-                          duration: const Duration(microseconds: 500),
-                          curve: Curves.easeIn,
+                ),
+                SizedBox(height: 80),
+                Consumer<HomeProvider>(
+                  builder: (BuildContext context, value, Widget? child) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(_page.length, (index) {
+                        return Container(
+                          margin: EdgeInsets.all(2),
+                          height: 8,
+                          width: 8,
+                          decoration: BoxDecoration(
+                            border: provider.currentIndex == index
+                                ? null
+                                : Border.all(color: Colors.black26),
+                            shape: BoxShape.circle,
+                            color: provider.currentIndex == index
+                                ? Color(0xFFBCBCBC)
+                                : Colors.white,
+                          ),
                         );
-                      }
-                    },
-                  ),
-                ],
-              ),
+                      }),
+                    );
+                  },
+                ),
+                SizedBox(height: 50),
+
+                CustomButton(
+                  text: provider.currentIndex == _page.length - 1
+                      ? "Get started"
+                      : "next",
+                  onTap: () {
+                    if (provider.currentIndex == _page.length - 1) {
+                      Get.offNamed(AppRoutes.signUp);
+                    } else {
+                      _controller.nextPage(
+                        duration: const Duration(microseconds: 500),
+                        curve: Curves.easeIn,
+                      );
+                    }
+                  },
+                ),
+              ],
             );
           },
         ),

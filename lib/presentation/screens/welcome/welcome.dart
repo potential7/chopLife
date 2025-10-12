@@ -22,11 +22,7 @@ class WelcomePage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Expanded(
-              child: Center(
-                child: LogoWidget(),
-              ),
-            ),
+            Expanded(child: Center(child: LogoWidget())),
 
             // Circular Progress Indicator
             const SizedBox(
@@ -38,7 +34,8 @@ class WelcomePage extends StatelessWidget {
                 strokeWidth: 10,
               ),
             ),
-            const SizedBox(height: 50),
+            SizedBox(height: 20,)
+
           ],
         ),
       ),
