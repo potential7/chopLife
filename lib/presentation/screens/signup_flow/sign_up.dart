@@ -1,6 +1,8 @@
+import 'package:chop_life/routes.dart';
 import 'package:chop_life/widgets/custom_button.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
 import '../../../widgets/logo_widget.dart';
 
 class SignUp extends StatelessWidget {
@@ -19,11 +21,14 @@ class SignUp extends StatelessWidget {
                 child: LogoWidget(color: Color(0xFFF62316)),
               ),
             ),
+            SizedBox(height: 20,),
             // Image(image: AssetImage('assets/images/signup.png')),
             Image.asset("assets/images/signup.png"),
-            SizedBox(height: 10),
-            CustomButton(text: "Sign up with phone number", onTap: () {}),
             SizedBox(height: 20),
+            CustomButton(text: "Sign up with phone number", onTap: () {
+                  Get.toNamed(AppRoutes.phoneSignUp);
+            }),
+            SizedBox(height: 40),
             FractionallySizedBox(
               widthFactor: 0.65,
               child: Row(
@@ -62,19 +67,39 @@ class SignUp extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 40),
+            SizedBox(height: 60),
             socialButton(
               text: 'Continue with apple',
               imagePath: 'assets/images/apple.png',
               onTap: () {},
             ),
-            SizedBox(height: 20,),
+            SizedBox(height: 20),
             socialButton(
               text: 'Continue with google',
               imagePath: 'assets/images/google.png',
               onTap: () {},
             ),
-
+            SizedBox(height: 80),
+            RichText(
+              text: TextSpan(
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFFBCBCBC),
+                ),
+                children: [
+                  TextSpan(text: 'Already have an account? '),
+                  TextSpan(
+                    text: 'Sign In',
+                    style: TextStyle(color: Color(0xFF90C23B)),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap=(){
+                      Get.toNamed(AppRoutes.phoneSignUp);
+                    }
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
